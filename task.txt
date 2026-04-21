@@ -7,49 +7,6 @@
 (там в умовах страпі кладу і версел у нас буде реілфей. і завадання з аі ми пропустим. робим лиш 1 2 3 4 7 8 9 10)ґ
 
 
-
-1: Learn Next.js by building a real-life projectЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-1-learn-next-js-by-building-a-real-life-project
-
-
-2: Building Out The Home PageЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-2-building-out-the-home-page
-
-
-3: Finishup up the homepage Features Section, TopNavigation and FooterЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-3-finishup-up-the-homepage-features-section-top-navigation-and-footer
-
-
-4: How To Handle Login And Authentication in Next.jsЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-4-how-to-handle-login-and-authentication-in-next-js
-
-
-5: File upload using server actionsЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-5-file-upload-using-server-actions
-
-
-6: Create Video Summary with Next.js and AI SDKЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-6-create-video-summary-with-next-js-and-ai-sdk
-
-
-7: Next.js and Strapi CRUD PermissionsЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-7-next-js-and-strapi-crud-permissions
-
-
-8: Search and Pagination in Next.jsЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-8-search-and-pagination-in-next-js
-
-
-9: Backend Deployment To Strapi CloudЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-9-backend-deployment-to-strapi-cloud
-
-
-10: Frontend Deployment To VercelЗавдання
-https://strapi.io/blog/epic-next-js-15-tutorial-part-10-frontend-deployment-to-vercel
-
-
-
-
 📁 Що має містити проект
 Реалізований код відповідно до теми практикуму
 README.md з описом проекту, інструкцією запуску та коротким поясненням архітектурних рішень
