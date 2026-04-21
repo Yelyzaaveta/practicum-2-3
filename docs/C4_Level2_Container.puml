@@ -1,0 +1,25 @@
+@startuml C4 Container Diagram
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+Person(user, "End User")
+Person(admin, "Content Administrator")
+
+System_Boundary(cms, "Headless CMS") {
+    Container(spa, "Frontend Application", "Next.js 15, React, TypeScript", "Public landing page, authentication UI, dashboard")
+    Container(api, "Backend API", "Strapi 5, Node.js", "Content management API, user authentication, file upload")
+    Container(db, "Database", "SQLite/PostgreSQL", "Stores articles, users, sessions, media metadata")
+    Container(storage, "File Storage", "Local/Cloud Storage", "Stores uploaded media files")
+}
+
+Rel(user, spa, "Uses")
+Rel(admin, spa, "Uses")
+Rel(spa, api, "REST API calls", "HTTP/HTTPS")
+Rel(api, db, "Reads/writes", "SQL")
+Rel(api, storage, "Uploads/downloads", "File operations")
+
+System_Ext(email, "Email Service", "Sends notifications")
+Rel(api, email, "Sends emails")
+
+@enduml

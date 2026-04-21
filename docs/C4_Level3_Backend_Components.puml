@@ -1,0 +1,40 @@
+@startuml C4 Backend Component Diagram
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_WITH_LEGEND()
+
+Container_Boundary(frontend, "Frontend Client") {
+    Component(client, "API Client", "Next.js", "Sends requests")
+}
+
+Container_Boundary(api, "Backend API") {
+    Component(router, "Route Handler", "Express Middleware", "Routes incoming requests")
+    Component(auth_ctrl, "Auth Controller", "Strapi Service", "Handles login, registration, JWT validation")
+    Component(article_ctrl, "Article Controller", "Strapi Service", "CRUD operations for articles")
+    Component(user_ctrl, "User Controller", "Strapi Service", "User profile and role management")
+    Component(upload_ctrl, "Upload Controller", "Strapi Service", "File upload and validation")
+    Component(permission, "Permission Middleware", "Role-Based Access Control", "Validates user permissions")
+}
+
+Container_Boundary(data, "Data Layer") {
+    Component(auth_service, "Auth Service", "Database Access", "User authentication operations")
+    Component(article_service, "Article Service", "Database Access", "Article CRUD and search")
+    Component(file_service, "File Service", "Storage Access", "File upload and retrieval")
+    Component(db, "Database", "SQLite/PostgreSQL", "Data persistence")
+    Component(storage, "File Storage", "Local/Cloud", "Media storage")
+}
+
+Rel(client, router, "HTTP Requests")
+Rel(router, permission, "Validates")
+Rel(router, auth_ctrl, "Routes to")
+Rel(router, article_ctrl, "Routes to")
+Rel(router, user_ctrl, "Routes to")
+Rel(router, upload_ctrl, "Routes to")
+Rel(auth_ctrl, auth_service, "Uses")
+Rel(article_ctrl, article_service, "Uses")
+Rel(upload_ctrl, file_service, "Uses")
+Rel(auth_service, db, "Queries")
+Rel(article_service, db, "Queries")
+Rel(file_service, storage, "Stores/Retrieves")
+
+@enduml
